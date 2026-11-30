@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+#
+# Rebuilds the latest released tag from source and compares every asset
+# (.nupkg, .snupkg, .cdx.json) byte for byte against the published
+# GitHub release (scripts/reproduce-release.sh). Reproduce locally with
+# `scripts/reproduce-release.sh <version>`.
+name: Reproduce release
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # weekly, Monday 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Released version to rebuild, without the v (leave empty for the latest tag)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproduce-${{ github.ref }}-${{ inputs.version }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  reproduce:
+    name: Rebuild the latest release byte for byte
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Resolve the newest v* tag and its global.json
+        id: target
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            version="$INPUT_VERSION"
+          else
+            tag="$(git tag --list 'v*.*.*' --sort=-version:refname | head -n 1)"
+            if [ -z "$tag" ]; then
+              echo "::error::no v*.*.* tag found"
+              exit 1
+            fi
+            version="${tag#v}"
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::not a version: $version"
+            exit 1
+          fi
+          mkdir -p artifacts
+          git show "v$version:global.json" > artifacts/tag-global.json
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: artifacts/tag-global.json
+
+      - name: scripts/reproduce-release.sh
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: scripts/reproduce-release.sh "$VERSION"

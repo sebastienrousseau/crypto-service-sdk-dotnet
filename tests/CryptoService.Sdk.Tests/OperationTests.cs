@@ -98,6 +98,23 @@ public sealed class OperationTests
         await Assert.ThrowsAsync<ArgumentNullException>(() => client.HashAsync(null!, CancellationToken.None));
     }
 
+    [Fact]
+    public async Task MalformedBinaryFieldsThrowFormatException()
+    {
+        using CryptoServiceClient hexClient = StubHandler.Client(
+            StubHandler.Answer(HttpStatusCode.OK, """{"data":{"algorithm":"sha256","digest":"not-hex","length":3}}"""));
+        using CryptoServiceClient base64Client = StubHandler.Client(
+            StubHandler.Answer(HttpStatusCode.OK, """{"data":{"algorithm":"xchacha20-poly1305","ciphertext":"not base64!"}}"""));
+
+        HashResult hash = await hexClient.HashAsync(new HashRequest { Algorithm = "sha256", Data = "a" }, CancellationToken.None);
+        CiphertextResult encrypted = await base64Client.EncryptAsync(
+            new EncryptRequest { Key = "00", Plaintext = "a" },
+            CancellationToken.None);
+
+        Assert.Throws<FormatException>(hash.GetDigestBytes);
+        Assert.Throws<FormatException>(encrypted.GetCiphertextBytes);
+    }
+
     // Every Get*Bytes() method of the result decodes its field.
     private static void DecodeEveryBinaryField(object result)
     {

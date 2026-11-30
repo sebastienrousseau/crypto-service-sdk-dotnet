@@ -61,18 +61,20 @@ and the examples retry a 429 within its short `Retry-After`.
 | Version references agree | `make verify-versions` | `ci.yml` Release versions agree |
 | API compatibility (ApiCompat) | `scripts/api-compat.sh` | `ci.yml` Build and unit tests (Linux) |
 | Halstead difficulty ≤ 30 | `make halstead` | `ci.yml` Complexity |
+| Release-script unit tests | `make script-tests` | `ci.yml` Complexity |
 | Conformance kit against a server | `make conformance` | `ci.yml` Conformance |
 | Every example against a server | `make examples` | `ci.yml` Conformance |
 | Every README code block against a server | `make readme` | `ci.yml` Conformance |
 | Benchmark smoke run | `make bench-smoke` | `ci.yml` Conformance |
 | Fuzzing, 60 s per target | `make fuzz` | `fuzz.yml` |
+| Latest release rebuilds byte for byte | `scripts/reproduce-release.sh <version>` | `reproduce.yml` |
 | The manual, strict, with the API reference | `make docs` | `docs.yml` |
 | markdownlint, codespell, REUSE | `make docs-lint` | `docs-lint.yml` |
 | Signed-off-by on every commit | `git log --format=%B` | `dco.yml` |
 | CodeQL, OpenSSF Scorecard | n/a (GitHub only) | `codeql.yml`, `scorecard.yml` |
 
-`make check` runs format, build, coverage, the audit, the version check
-and the Halstead check: everything that needs no server.
+`make check` runs format, build, coverage, the audit, the version check,
+the Halstead check and the script tests: everything that needs no server.
 
 ### Complexity ceilings
 
