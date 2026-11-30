@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The version follows the Crypto Service suite and moves by `0.0.1`.
 
-## [0.0.41] - Unreleased
+## [0.0.41] - 2026-11-30
 
 ### Security
 
@@ -36,13 +36,22 @@ The version follows the Crypto Service suite and moves by `0.0.1`.
   credit.
 - Reproducible release assets: `scripts/normalise-release.py` pins the
   zip entry times and the SBOM's serial number and timestamp to the
-  tagged commit, and `scripts/reproduce-release.sh` rebuilds a release
-  and compares it byte for byte (`docs/REPRODUCING.md`).
+  tagged commit, `scripts/reproduce-release.sh` rebuilds a release and
+  compares it byte for byte (`docs/REPRODUCING.md`), unit tests cover
+  normalisation (`scripts/tests/test_normalise_release.py`, #8), and
+  `.github/workflows/reproduce.yml` checks weekly that the latest
+  release still rebuilds (#9).
+- XML `<exception cref="FormatException">` documentation and tests for
+  all 17 `Get*Bytes()` result accessors (#6).
 - `SPDX-FileCopyrightText` beside the licence identifier in every
   source file.
 
 ### Changed
 
+- Pinned `ci/server.ref` to `a80399ea43a0f526e23bfb451e679a3ad45586d6`
+  (`crypto-service` `v0.0.41`), and updated `SonarAnalyzer.CSharp` to
+  `10.37.0.15768`, `cyclonedx` to `6.3.2`, `github/codeql-action` to
+  `4.39.4`, and `ossf/scorecard-action` to `2.6.0` (#13, #14, #15).
 - The roadmap looks a year ahead and lists the non-goals.
 - The README and the getting-started page no longer say the package is
   not yet on NuGet; the ApiCompat check now compares with the

@@ -13,25 +13,20 @@ records what shipped.
 
 ## Shipped
 
+- **0.0.41** (2026-11-30): lockstep with `crypto-service` 0.0.41, the
+  assurance case ([ASSURANCE.md](ASSURANCE.md)), the first recorded
+  security review ([security-review-2026-11.md](security-review-2026-11.md))
+  and its transport and `RequestAsync` validation fixes, the
+  vulnerability response process in `SECURITY.md`, `FormatException`
+  documentation on all `Get*Bytes()` accessors, byte-for-byte
+  reproducible release assets ([REPRODUCING.md](REPRODUCING.md)) with
+  unit tests and weekly CI verification, and ApiCompat against 0.0.40.
 - **0.0.40** (2026-11-16): the first NuGet release of
   `CryptoService.Sdk`, by trusted publishing, with every v2 operation
   (59), the probes and the compliance documents, the suite's
   resilience contract and error model, the conformance kit in CI,
   100 % line and branch coverage, fuzzing, benchmarks, examples, the
   manual and the release workflow.
-
-## 0.0.41 (in preparation)
-
-- The assurance case ([ASSURANCE.md](ASSURANCE.md)) and the first
-  recorded security review
-  ([security-review-2026-11.md](security-review-2026-11.md)), with its
-  fixes: the client refuses header values with a line break and base
-  URLs with user info, a query or a fragment.
-- The vulnerability response process in `SECURITY.md`.
-- A documented rebuild of the released package
-  ([REPRODUCING.md](REPRODUCING.md)) and an SBOM whose serial number
-  and timestamp derive from the release, so it rebuilds byte for byte.
-- The ApiCompat check runs against the published 0.0.40 package.
 
 ## The next twelve months
 

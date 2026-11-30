@@ -46,8 +46,8 @@ While pre-`1.0`, only the latest `0.0.x` receives fixes.
 
 | Version | Status | Supported |
 | :--- | :--- | :--- |
-| `0.0.41` | Current (in preparation on `main`) | Yes |
-| `0.0.40` | First release (2026-11-16), latest on NuGet | Yes, until 0.0.41 is out |
+| `0.0.41` | Current (2026-11-30) | Yes |
+| `0.0.40` | First release (2026-11-16) | No |
 
 ## Response times
 
