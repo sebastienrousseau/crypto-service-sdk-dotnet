@@ -67,6 +67,7 @@ and the examples retry a 429 within its short `Retry-After`.
 | Every README code block against a server | `make readme` | `ci.yml` Conformance |
 | Benchmark smoke run | `make bench-smoke` | `ci.yml` Conformance |
 | Fuzzing, 60 s per target | `make fuzz` | `fuzz.yml` |
+| Latest release rebuilds byte for byte | `scripts/reproduce-release.sh <version>` | `reproduce.yml` |
 | The manual, strict, with the API reference | `make docs` | `docs.yml` |
 | markdownlint, codespell, REUSE | `make docs-lint` | `docs-lint.yml` |
 | Signed-off-by on every commit | `git log --format=%B` | `dco.yml` |

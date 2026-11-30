@@ -68,6 +68,11 @@ does this, in a temporary directory:
 5. Prints `identical` or `DIFFERENT` for each asset, and exits non-zero
    on any difference.
 
+`.github/workflows/reproduce.yml` runs the same script every week (and on
+`workflow_dispatch`) against the newest `v*` tag, setting up the .NET SDK
+from that tag's `global.json`, so any toolchain, lockfile or runner drift
+is caught automatically.
+
 To check the tag's signature as well, run
 `git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.40`
 in the clone, and `gh attestation verify <nupkg> --repo
