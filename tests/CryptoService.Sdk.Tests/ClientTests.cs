@@ -234,6 +234,10 @@ public sealed partial class ClientTests
         using CryptoServiceClient client = StubHandler.Client(handler);
 
         await Assert.ThrowsAsync<ArgumentException>(() => client.RequestAsync("", "/"));
+        ArgumentException space = await Assert.ThrowsAsync<ArgumentException>(() => client.RequestAsync("GE T", "/health"));
+        ArgumentException crlf = await Assert.ThrowsAsync<ArgumentException>(() => client.RequestAsync("GET\r\n", "/health"));
+        Assert.Equal("method", space.ParamName);
+        Assert.Equal("method", crlf.ParamName);
         await Assert.ThrowsAsync<ArgumentException>(() => client.RequestAsync("GET", ""));
         await Assert.ThrowsAsync<ArgumentException>(() => client.RequestAsync("GET", "health"));
         await Assert.ThrowsAsync<ArgumentException>(

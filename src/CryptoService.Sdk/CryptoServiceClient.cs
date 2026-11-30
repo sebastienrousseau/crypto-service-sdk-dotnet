@@ -128,8 +128,9 @@ public sealed partial class CryptoServiceClient : IDisposable, IAsyncDisposable
     /// <param name="mediaType">The body's <c>Content-Type</c>; defaults to <c>application/json</c>.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <returns>The status, media type and body.</returns>
-    /// <exception cref="ArgumentException">The method is empty, the path
-    /// does not start with <c>/</c>, or the media type holds a line break.</exception>
+    /// <exception cref="ArgumentException">The method is empty or not an HTTP
+    /// token, the path does not start with <c>/</c>, or the media type holds
+    /// a line break.</exception>
     /// <exception cref="CryptoTransportException">No answer arrived.</exception>
     public Task<RawResponse> RequestAsync(
         string method,
@@ -138,7 +139,7 @@ public sealed partial class CryptoServiceClient : IDisposable, IAsyncDisposable
         string? mediaType = null,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrEmpty(method);
+        HttpMethod parsed = ParseMethod(method);
         ArgumentException.ThrowIfNullOrEmpty(path);
         if (path[0] != '/')
         {
@@ -146,7 +147,7 @@ public sealed partial class CryptoServiceClient : IDisposable, IAsyncDisposable
         }
 
         Transport.CheckHeaderValue(mediaType, nameof(mediaType));
-        var call = new Call(new HttpMethod(method.ToUpperInvariant()), path, body?.ToArray(), Authenticate: true);
+        var call = new Call(parsed, path, body?.ToArray(), Authenticate: true);
         return _transport.SendRawAsync(call, mediaType, cancellationToken);
     }
 
@@ -217,4 +218,17 @@ public sealed partial class CryptoServiceClient : IDisposable, IAsyncDisposable
     // "data": null is refused here.
     private static TResult Unwrap<TResult>(DataEnvelope<TResult> envelope) =>
         envelope.Data ?? throw new CryptoTransportException("The server's 2xx answer is not the JSON the operation documents.");
+
+    private static HttpMethod ParseMethod(string method)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(method);
+        try
+        {
+            return new HttpMethod(method.ToUpperInvariant());
+        }
+        catch (FormatException ex)
+        {
+            throw new ArgumentException("The HTTP method is not a valid token.", nameof(method), ex);
+        }
+    }
 }

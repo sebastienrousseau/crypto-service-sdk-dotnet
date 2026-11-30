@@ -48,6 +48,12 @@ The version follows the Crypto Service suite and moves by `0.0.1`.
   not yet on NuGet; the ApiCompat check now compares with the
   published 0.0.40.
 
+### Fixed
+
+- `RequestAsync` throws `ArgumentException` naming `method`, rather than
+  an undocumented `FormatException`, when the HTTP method is not a valid
+  token (#7).
+
 ## [0.0.40] - 2026-11-16
 
 ### Added
