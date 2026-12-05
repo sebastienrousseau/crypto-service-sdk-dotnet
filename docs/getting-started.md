@@ -6,7 +6,7 @@
 ## Install
 
 ```sh
-dotnet add package CryptoService.Sdk --version 0.0.41
+dotnet add package CryptoService.Sdk --version 0.0.42
 ```
 
 The package targets `net10.0` and has no dependency beyond the base

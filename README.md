@@ -63,13 +63,13 @@
 ### As a .NET library
 
 ```xml
-<PackageReference Include="CryptoService.Sdk" Version="0.0.41" />
+<PackageReference Include="CryptoService.Sdk" Version="0.0.42" />
 ```
 
 Or from the command line:
 
 ```sh
-dotnet add package CryptoService.Sdk --version 0.0.41
+dotnet add package CryptoService.Sdk --version 0.0.42
 ```
 
 The package is on
