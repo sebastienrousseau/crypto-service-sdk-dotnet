@@ -9,6 +9,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The version follows the Crypto Service suite and moves by `0.0.1`.
 
+## [0.0.42] - 2026-12-05
+
+### Changed
+
+- Pinned `ci/server.ref` to `eaa8100f0afc73fb1475401c59dc3b266a540653`
+  (`crypto-service` main with its v0.0.42 work merged), in lockstep
+  with the suite. The OpenAPI document and the conformance kit are
+  unchanged from 0.0.41, so the client's public API and behaviour are
+  unchanged; nothing else changed beyond the version.
+
 ## [0.0.41] - 2026-11-30
 
 ### Security

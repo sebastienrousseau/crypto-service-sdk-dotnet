@@ -13,6 +13,9 @@ records what shipped.
 
 ## Shipped
 
+- **0.0.42** (2026-12-05): lockstep with `crypto-service` 0.0.42; the
+  OpenAPI document and the conformance kit are unchanged, so the client
+  is unchanged beyond the version and the server pin.
 - **0.0.41** (2026-11-30): lockstep with `crypto-service` 0.0.41, the
   assurance case ([ASSURANCE.md](ASSURANCE.md)), the first recorded
   security review ([security-review-2026-11.md](security-review-2026-11.md))

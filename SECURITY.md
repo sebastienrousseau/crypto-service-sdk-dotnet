@@ -12,7 +12,8 @@ release.
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| `0.0.41` | Current (2026-11-30) | Yes |
+| `0.0.42` | Current (2026-12-05) | Yes |
+| `0.0.41` | Released (2026-11-30) | No |
 | `0.0.40` | First release (2026-11-16) | No |
 
 ## Reporting a vulnerability
