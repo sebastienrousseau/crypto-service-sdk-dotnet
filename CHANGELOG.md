@@ -13,8 +13,8 @@ The version follows the Crypto Service suite and moves by `0.0.1`.
 
 ### Changed
 
-- Pinned `ci/server.ref` to `eaa8100f0afc73fb1475401c59dc3b266a540653`
-  (`crypto-service` main with its v0.0.42 work merged), in lockstep
+- Pinned `ci/server.ref` to `f70ed91754298cc948183ed51825e0f5de62d404`
+  (the `crypto-service` `v0.0.42` tag commit), in lockstep
   with the suite. The OpenAPI document and the conformance kit are
   unchanged from 0.0.41, so the client's public API and behaviour are
   unchanged; nothing else changed beyond the version.
